@@ -60,7 +60,6 @@ The table documents the submitted source layout. It is not a statement that ever
 - **aiohttp / Jinja2** — web application libraries referenced by the source requirements.
 - **pytest** — test framework referenced by the project.
 
-See [`docs/PROJECT_DOCUMENTATION.md`](./docs/PROJECT_DOCUMENTATION.md) for the fuller inventory.
 
 <br>
 
