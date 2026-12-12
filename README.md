@@ -28,18 +28,6 @@ This repository is the **documentation and review edition** of the project. It p
 
 <br>
 
-## What's Inside
-
-| File | Purpose |
-|---|---|
-| [`USER_MANUAL.md`](./USER_MANUAL.md) | Step-by-step guide to reviewing the project and running safe verification checks |
-| [`docs/HAVEN_ULTIMATE_User_Manual.docx`](./docs/HAVEN_ULTIMATE_User_Manual.docx) | Editable Microsoft Word version of the user manual |
-| [`docs/PROJECT_DOCUMENTATION.md`](./docs/PROJECT_DOCUMENTATION.md) | Project report: objectives, technologies, modules, database, testing, limitations |
-| [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | High-level architecture and source-directory inventory |
-| [`docs/SOURCE_INVENTORY.md`](./docs/SOURCE_INVENTORY.md) | Summary of the source archive inspected and excluded high-risk components |
-| [`SECURITY.md`](./SECURITY.md) | Safe-use boundaries and vulnerability-reporting guidance |
-
-<br>
 
 ## Architecture at a Glance
 
