@@ -3,11 +3,11 @@
   <br>
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=17&duration=2600&pause=800&color=00FF9C&center=true&vCenter=true&width=720&lines=Cybersecurity+Research+Project;Modular+Security+Framework+Architecture;Documentation+%7C+Lab+Review+%7C+Verification" alt="Typing SVG" />
   <br><br>
-  ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-  ![Platform](https://img.shields.io/badge/Platform-Kali%20Linux-557C94?logo=kalilinux&logoColor=white)
-  ![Database](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
-  ![Project](https://img.shields.io/badge/Project-Cybersecurity-0f2e1d)
-  ![Package](https://img.shields.io/badge/Repository-Documentation%20Edition-00ff9c)
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Platform-Kali%20Linux-557C94?logo=kalilinux&logoColor=white" alt="Platform: Kali Linux" />
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" alt="Database: SQLite" />
+  <img src="https://img.shields.io/badge/Project-Cybersecurity-0f2e1d" alt="Project: Cybersecurity" />
+  <img src="https://img.shields.io/badge/Repository-Documentation%20Edition-00ff9c" alt="Documentation Edition" />
 </div>
 
 <br>
