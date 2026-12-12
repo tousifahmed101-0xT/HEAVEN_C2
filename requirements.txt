@@ -1,0 +1,73 @@
+# ================================================================
+# HAVEN ULTIMATE — Python Dependencies
+# ================================================================
+
+# Core Framework
+aiohttp>=3.9.0
+aiohttp-jinja2>=1.5.0
+aiohttp-session>=2.12.0
+aiofiles>=23.2.0
+uvloop>=0.19.0
+pyyaml>=6.0
+
+# Cryptography
+cryptography>=41.0.0
+pycryptodome>=3.19.0
+cryptography>=41.0.0
+
+# Network
+dnslib>=0.9.24
+impacket>=0.11.0
+smbclient>=0.2.3
+scapy>=2.5.0
+netifaces>=0.11.0
+
+# Parsing & Processing
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+jansson>=1.0.0
+python-magic>=0.4.0
+
+# Reporting
+jinja2>=3.1.0
+pdfkit>=1.0.0
+python-docx>=1.1.0
+reportlab>=4.0.0
+weasyprint>=60.0
+markdown>=3.5.0
+
+# Dashboard & Web
+aiohttp-jinja2>=1.5.0
+aiohttp-session>=2.12.0
+
+# System & Utilities
+psutil>=5.9.0
+requests>=2.31.0
+tqdm>=4.66.0
+colorama>=0.4.6
+python-dotenv>=1.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+
+# Optional: Windows-specific
+pywin32>=306; sys_platform == 'win32'
+wmi>=1.5.1; sys_platform == 'win32'
+pywintypes>=306; sys_platform == 'win32'
+winreg>=0.1.0; sys_platform == 'win32'
+
+# Optional: Linux-specific
+cpuinfo>=0.2.0; sys_platform == 'linux'
+pyinotify>=0.9.6; sys_platform == 'linux'
+
+# Optional: macOS-specific
+pyobjc-framework-Cocoa>=10.0; sys_platform == 'darwin'
+pyobjc-framework-Quartz>=10.0; sys_platform == 'darwin'
+
+# Development
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.5.0
+isort>=5.12.0

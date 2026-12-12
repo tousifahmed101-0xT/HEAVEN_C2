@@ -1,0 +1,67 @@
+<!-- tasks.html — Tasks management page -->
+
+{% extends "base.html" %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📋 Tasks</h1>
+    <span class="timestamp">{{ tasks|length }} tasks</span>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Task History</h2>
+        <span class="badge">{{ tasks|length }}</span>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Implant</th>
+                    <th>Command</th>
+                    <th>Status</th>
+                    <th>Issued</th>
+                    <th>Completed</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="task-table-body">
+                {% for task in tasks %}
+                <tr>
+                    <td>{{ task.id }}</td>
+                    <td><code>{{ task.implant_id[:8] if task.implant_id else 'N/A' }}</code></td>
+                    <td style="font-family: 'Consolas', monospace; font-size:12px;">{{ task.command or 'N/A' }}</td>
+                    <td><span class="status status-{{ task.status }}">{{ task.status or 'pending' }}</span></td>
+                    <td>{{ task.issued|timestamp if task.issued else 'N/A' }}</td>
+                    <td>{{ task.completed|timestamp if task.completed else 'N/A' }}</td>
+                    <td>
+                        {% if task.status == 'pending' %}
+                        <button class="btn btn-sm btn-danger" onclick="cancelTask('{{ task.id }}')">Cancel</button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function cancelTask(id) {
+    if (!confirm('Cancel task ' + id + '?')) return;
+    fetch('/api/tasks/' + id, { method: 'DELETE' })
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                window.addLog('info', 'Task ' + id + ' cancelled');
+                window.refreshData();
+            }
+        });
+}
+</script>
+{% endblock %}

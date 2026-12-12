@@ -1,0 +1,137 @@
+<!-- pivots.html — Pivots management page -->
+
+{% extends "base.html" %}
+
+{% block title %}Pivots{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🔄 Pivots</h1>
+    <span class="timestamp">{{ pivots|length }} active</span>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Active Pivots</h2>
+        <span class="badge">{{ pivots|length }}</span>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Implant</th>
+                    <th>Type</th>
+                    <th>Local Port</th>
+                    <th>Remote</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="pivot-table-body">
+                {% for pivot in pivots %}
+                <tr>
+                    <td>{{ pivot.id }}</td>
+                    <td><code>{{ pivot.implant_id[:8] if pivot.implant_id else 'N/A' }}</code></td>
+                    <td><span class="status status-active">{{ pivot.type or 'N/A' }}</span></td>
+                    <td>{{ pivot.local_port or 'N/A' }}</td>
+                    <td>{{ pivot.remote_host ~ ':' ~ pivot.remote_port if pivot.remote_host else 'N/A' }}</td>
+                    <td><span class="status status-{{ pivot.status }}">{{ pivot.status or 'unknown' }}</span></td>
+                    <td>{{ pivot.created|timestamp if pivot.created else 'N/A' }}</td>
+                    <td>
+                        {% if pivot.status == 'active' %}
+                        <button class="btn btn-sm btn-danger" onclick="stopPivot('{{ pivot.id }}')">Stop</button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Create Pivot</h2>
+        <span class="badge">➕</span>
+    </div>
+    <form id="pivot-form" style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:15px;">
+        <div class="form-group">
+            <label>Implant</label>
+            <select name="implant_id">
+                <option value="">Select...</option>
+                {% for implant in implants %}
+                <option value="{{ implant.id }}">{{ implant.hostname or implant.id[:8] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Type</label>
+            <select name="type">
+                <option value="socks">SOCKS5</option>
+                <option value="portfwd">Port Forward</option>
+                <option value="reverse">Reverse</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Port</label>
+            <input type="number" name="port" placeholder="1080">
+        </div>
+        <div class="form-group">
+            <label>Target (host:port)</label>
+            <input type="text" name="target" placeholder="10.0.0.1:3389">
+        </div>
+        <div style="grid-column: span 4;">
+            <button type="submit" class="btn btn-primary">Create Pivot</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('pivot-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = {};
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+    
+    if (!data.implant_id) {
+        window.addLog('error', 'Please select an implant');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/pivots', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (result.status === 'ok') {
+            window.addLog('info', 'Pivot created: ' + result.id);
+            window.refreshData();
+        } else {
+            window.addLog('error', 'Failed to create pivot: ' + result.message);
+        }
+    } catch(e) {
+        window.addLog('error', 'Pivot error: ' + e.message);
+    }
+});
+
+function stopPivot(id) {
+    if (!confirm('Stop pivot ' + id + '?')) return;
+    fetch('/api/pivots/' + id, { method: 'DELETE' })
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                window.addLog('info', 'Pivot ' + id + ' stopped');
+                window.refreshData();
+            }
+        });
+}
+</script>
+{% endblock %}

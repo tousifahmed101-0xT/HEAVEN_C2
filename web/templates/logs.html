@@ -1,0 +1,31 @@
+<!-- logs.html — System logs page -->
+
+{% extends "base.html" %}
+
+{% block title %}Logs{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📜 System Logs</h1>
+    <span class="timestamp">{{ logs|length }} entries</span>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Recent Logs</h2>
+        <span class="badge">{{ logs|length }}</span>
+    </div>
+    <div style="background:#0a0a12; padding:15px; border-radius:6px; font-family:'Consolas',monospace; font-size:13px; max-height:600px; overflow-y:auto; min-height:200px;">
+        {% for log in logs %}
+        <div style="color: 
+            {% if log.level == 'ERROR' %}#ff4444{% elif log.level == 'WARNING' %}#ffaa00{% elif log.level == 'INFO' %}#4fc3f7{% else %}#888{% endif %};
+            padding:2px 0; border-bottom:1px solid #0a0a12;">
+            <span style="color:#666;">[{{ log.timestamp|timestamp if log.timestamp else 'N/A' }}]</span>
+            <span style="color:#888;">[{{ log.level }}]</span>
+            <span>{{ log.message }}</span>
+            <span style="color:#444;font-size:11px;">({{ log.source }})</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

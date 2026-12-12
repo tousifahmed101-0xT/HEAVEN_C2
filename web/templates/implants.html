@@ -1,0 +1,100 @@
+<!-- implants.html — Implants management page -->
+
+{% extends "base.html" %}
+
+{% block title %}Implants{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🖥️ Implants</h1>
+    <span class="timestamp">{{ implants|length }} active</span>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>All Implants</h2>
+        <span class="badge">{{ implants|length }}</span>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hostname</th>
+                    <th>Username</th>
+                    <th>IP</th>
+                    <th>OS</th>
+                    <th>Arch</th>
+                    <th>Sleep</th>
+                    <th>Status</th>
+                    <th>Last Seen</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="implant-table-body">
+                {% for implant in implants %}
+                <tr>
+                    <td><code>{{ implant.id[:8] }}</code></td>
+                    <td>{{ implant.hostname or 'N/A' }}</td>
+                    <td>{{ implant.username or 'N/A' }}</td>
+                    <td>{{ implant.ip or 'N/A' }}</td>
+                    <td>{{ implant.os or implant.platform or 'N/A' }}</td>
+                    <td>{{ implant.arch or 'N/A' }}</td>
+                    <td>{{ implant.sleep or 'N/A' }}s</td>
+                    <td><span class="status status-{{ implant.status }}">{{ implant.status or 'unknown' }}</span></td>
+                    <td>{{ implant.last_seen|timestamp if implant.last_seen else 'N/A' }}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="executeCommand('{{ implant.id }}', 'whoami')">whoami</button>
+                        <button class="btn btn-sm btn-primary" onclick="executeCommand('{{ implant.id }}', 'ipconfig')">ipconfig</button>
+                        <button class="btn btn-sm btn-primary" onclick="executeCommand('{{ implant.id }}', 'systeminfo')">sysinfo</button>
+                        <button class="btn btn-sm btn-danger" onclick="killImplant('{{ implant.id }}')">✕</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Implant details modal -->
+<div id="implant-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center;">
+    <div style="background:#16161f; padding:30px; border-radius:12px; max-width:600px; width:90%; max-height:80vh; overflow-y:auto; border:1px solid #1a1a2a;">
+        <h2 style="color:#00ff88; margin-bottom:15px;">Implant Details</h2>
+        <div id="implant-details"></div>
+        <button class="btn" onclick="closeModal()" style="margin-top:15px;">Close</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showImplantDetails(id) {
+    fetch('/api/implants/' + id)
+        .then(r => r.json())
+        .then(data => {
+            const details = document.getElementById('implant-details');
+            details.innerHTML = `
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div><strong>ID:</strong> ${data.id}</div>
+                    <div><strong>Hostname:</strong> ${data.hostname}</div>
+                    <div><strong>Username:</strong> ${data.username}</div>
+                    <div><strong>IP:</strong> ${data.ip}</div>
+                    <div><strong>OS:</strong> ${data.os}</div>
+                    <div><strong>Arch:</strong> ${data.arch}</div>
+                    <div><strong>PID:</strong> ${data.pid}</div>
+                    <div><strong>Sleep:</strong> ${data.sleep}s</div>
+                    <div><strong>Jitter:</strong> ${data.jitter}%</div>
+                    <div><strong>Status:</strong> ${data.status}</div>
+                    <div><strong>First Seen:</strong> ${new Date(data.first_seen * 1000).toLocaleString()}</div>
+                    <div><strong>Last Seen:</strong> ${new Date(data.last_seen * 1000).toLocaleString()}</div>
+                </div>
+            `;
+            document.getElementById('implant-modal').style.display = 'flex';
+        });
+}
+
+function closeModal() {
+    document.getElementById('implant-modal').style.display = 'none';
+}
+</script>
+{% endblock %}

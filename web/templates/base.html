@@ -1,0 +1,56 @@
+<!-- base.html — Base template for all pages -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAVEN C2 — {{ title }}</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">
+            <h1>HAVEN</h1>
+            <small>C2 Framework v{{ version }}</small>
+        </div>
+        <div class="nav">
+            <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                <span class="icon">📊</span> <span>Dashboard</span>
+            </a>
+            <a href="/implants" class="{% if request.path == '/implants' %}active{% endif %}">
+                <span class="icon">🖥️</span> <span>Implants</span>
+            </a>
+            <a href="/tasks" class="{% if request.path == '/tasks' %}active{% endif %}">
+                <span class="icon">📋</span> <span>Tasks</span>
+            </a>
+            <a href="/credentials" class="{% if request.path == '/credentials' %}active{% endif %}">
+                <span class="icon">🔑</span> <span>Credentials</span>
+            </a>
+            <a href="/pivots" class="{% if request.path == '/pivots' %}active{% endif %}">
+                <span class="icon">🔄</span> <span>Pivots</span>
+            </a>
+            <a href="/logs" class="{% if request.path == '/logs' %}active{% endif %}">
+                <span class="icon">📜</span> <span>Logs</span>
+            </a>
+            <a href="/settings" class="{% if request.path == '/settings' %}active{% endif %}">
+                <span class="icon">⚙️</span> <span>Settings</span>
+            </a>
+        </div>
+        <div class="footer">
+            HAVEN ULTIMATE v{{ version }}
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Scripts -->
+    <script src="/static/js/dashboard.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

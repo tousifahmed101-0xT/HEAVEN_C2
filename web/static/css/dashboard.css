@@ -1,0 +1,383 @@
+/* dashboard.css — Main dashboard styling */
+
+/* ─── Reset & Base ──────────────────────────────────────────── */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a12;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────── */
+
+.sidebar {
+    width: 220px;
+    background: #12121f;
+    border-right: 1px solid #1a1a2a;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.sidebar .logo {
+    padding: 0 20px 20px 20px;
+    border-bottom: 1px solid #1a1a2a;
+    margin-bottom: 20px;
+}
+
+.sidebar .logo h1 {
+    color: #00ff88;
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.sidebar .logo small {
+    display: block;
+    color: #666;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.sidebar .nav {
+    flex: 1;
+}
+
+.sidebar .nav a {
+    display: block;
+    padding: 10px 20px;
+    color: #888;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav a:hover {
+    background: #1a1a2a;
+    color: #e0e0e0;
+}
+
+.sidebar .nav a.active {
+    color: #00ff88;
+    border-left-color: #00ff88;
+    background: #1a1a2a;
+}
+
+.sidebar .nav a .icon {
+    margin-right: 10px;
+}
+
+.sidebar .footer {
+    padding: 15px 20px;
+    border-top: 1px solid #1a1a2a;
+    color: #444;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ─── Main Content ──────────────────────────────────────────── */
+
+.main {
+    margin-left: 220px;
+    padding: 30px;
+    flex: 1;
+    width: calc(100% - 220px);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-weight: 300;
+    font-size: 28px;
+    color: #fff;
+}
+
+.page-header .timestamp {
+    color: #666;
+    font-size: 13px;
+}
+
+/* ─── Stats Grid ────────────────────────────────────────────── */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #16161f;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #1a1a2a;
+    text-align: center;
+}
+
+.stat-card .number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00ff88;
+}
+
+.stat-card .label {
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+}
+
+.stat-card.warning .number { color: #ffaa00; }
+.stat-card.danger .number { color: #ff4444; }
+.stat-card.info .number { color: #4fc3f7; }
+
+/* ─── Cards ──────────────────────────────────────────────────── */
+
+.card {
+    background: #16161f;
+    border-radius: 10px;
+    border: 1px solid #1a1a2a;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1a1a2a;
+}
+
+.card-header h2 {
+    font-weight: 400;
+    font-size: 18px;
+    color: #fff;
+}
+
+.card-header .badge {
+    background: #00ff88;
+    color: #0a0a12;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ─── Tables ─────────────────────────────────────────────────── */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    text-align: left;
+    padding: 10px 12px;
+    color: #888;
+    font-weight: 400;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #1a1a2a;
+}
+
+table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #12121f;
+    font-size: 14px;
+}
+
+table tr:hover td {
+    background: #12121f;
+}
+
+/* ─── Status Badges ──────────────────────────────────────────── */
+
+.status {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-active { background: #00cc88; color: #0a0a12; }
+.status-killed { background: #ff4444; color: #fff; }
+.status-lost { background: #ffaa00; color: #0a0a12; }
+.status-sleeping { background: #4fc3f7; color: #0a0a12; }
+.status-pending { background: #888; color: #0a0a12; }
+
+/* ─── Forms ──────────────────────────────────────────────────── */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: #12121f;
+    border: 1px solid #1a1a2a;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #00ff88;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    font-family: 'Consolas', monospace;
+    resize: vertical;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #1a1a2a;
+    color: #e0e0e0;
+}
+
+.btn:hover {
+    background: #2a2a3a;
+}
+
+.btn-primary {
+    background: #00ff88;
+    color: #0a0a12;
+}
+
+.btn-primary:hover {
+    background: #00cc77;
+}
+
+.btn-danger {
+    background: #ff4444;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #cc3333;
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+/* ─── Code / Terminal ────────────────────────────────────────── */
+
+.terminal {
+    background: #0a0a12;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    color: #00ff88;
+    overflow-x: auto;
+    min-height: 100px;
+}
+
+.terminal .prompt {
+    color: #888;
+}
+
+.terminal .output {
+    color: #e0e0e0;
+}
+
+/* ─── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        padding: 10px 0;
+    }
+    
+    .sidebar .logo h1,
+    .sidebar .logo small,
+    .sidebar .nav a span:not(.icon),
+    .sidebar .footer {
+        display: none;
+    }
+    
+    .sidebar .nav a {
+        padding: 12px 18px;
+        text-align: center;
+        font-size: 18px;
+    }
+    
+    .main {
+        margin-left: 60px;
+        padding: 15px;
+        width: calc(100% - 60px);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
