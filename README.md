@@ -1,154 +1,117 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:0f2e1d,100:00ff9c&height=150&section=header&text=HAVEN%20ULTIMATE&fontSize=38&fontColor=00ff9c&fontAlignY=55" alt="HAVEN ULTIMATE banner" />
-  <br>
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=17&duration=2600&pause=800&color=00FF9C&center=true&vCenter=true&width=720&lines=Cybersecurity+Research+Project;Modular+Security+Framework+Architecture;Documentation+%7C+Lab+Review+%7C+Verification" alt="Typing SVG" />
-  <br><br>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Platform-Kali%20Linux-557C94?logo=kalilinux&logoColor=white" alt="Platform: Kali Linux" />
-  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" alt="Database: SQLite" />
-  <img src="https://img.shields.io/badge/Project-Cybersecurity-0f2e1d" alt="Project: Cybersecurity" />
-  <img src="https://img.shields.io/badge/Repository-Documentation%20Edition-00ff9c" alt="Documentation Edition" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1220,45:123b45,100:0f766e&height=165&section=header&text=HAVEN%20ULTIMATE&fontSize=40&fontColor=ecfeff&fontAlignY=55" alt="HAVEN ULTIMATE banner" />
+  <p><strong>Cybersecurity Research • Modular Architecture • Controlled Lab Review</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/Language-Python%20%7C%20C-0f766e?style=for-the-badge" alt="Python and C" />
+    <img src="https://img.shields.io/badge/Platform-Cross--platform-155e75?style=for-the-badge" alt="Cross platform" />
+    <img src="https://img.shields.io/badge/Database-SQLite-334155?style=for-the-badge" alt="SQLite" />
+    <img src="https://img.shields.io/badge/Status-Research%20Project-0f766e?style=for-the-badge" alt="Research project" />
+  </p>
 </div>
 
-<br>
+---
 
 ## Overview
 
-**HAVEN ULTIMATE** is a cybersecurity research project whose source tree describes a modular Command and Control (C2) framework. The project is organized around server-side components, a web dashboard, API routes, protocol listener modules, cryptographic utilities, reporting, configuration, and a SQLite database.
+**HAVEN ULTIMATE** is a personal cybersecurity research project built around a modular Command-and-Control (C2) framework architecture. The repository contains Python-based server and management components, native code, a web interface, configuration assets, testing files, and supporting utilities.
 
-This repository is the **documentation and review edition** of the project. It provides the project overview, architecture inventory, setup notes, source-review workflow, verification commands, and a user manual.
+The project is intended for **source-code study, security research, and controlled, explicitly authorized lab evaluation**. Its components should not be deployed against systems or networks without written authorization.
 
-> **Important scope note:** The uploaded source archive contains dual-use and high-risk functionality, including implants, payload generation, credential-related modules, persistence, lateral movement, and evasion. Those operational source files and binaries are intentionally not included in this public documentation package. This repository is not a runnable C2 distribution.
+> **Responsible-use notice:** The source tree includes dual-use capabilities and compiled components that could be misused. Treat this repository as sensitive security research. Use isolated lab systems, restrict access, and do not test against third-party infrastructure. This README intentionally does not provide instructions for deploying implants, generating payloads, collecting credentials, establishing persistence, moving laterally, or bypassing security controls.
 
-<br>
+## Project at a Glance
 
-## Project Type
-
-**Personal cybersecurity research project.**
-
-<br>
-
-
-## Architecture at a Glance
-
-| Component | Observed project location | Responsibility described by the source |
+| Area | Repository location | High-level purpose |
 |---|---|---|
-| Core server | `core/server.py` | Central application, database and manager coordination |
-| Web interface | `web/` | Dashboard pages, templates, CSS, JavaScript |
-| REST API | `web/api.py` | Dashboard and framework API routes |
-| Listeners | `listeners/` | HTTP, HTTPS, DNS, SMB, TCP and UDP listener modules |
-| Beacon management | `beacon/` | Beacon records and task queue components |
-| Cryptography | `crypto/` | Cryptographic utility modules |
-| Reporting | `reports/` | Report generation and export modules |
-| Configuration | `config/` | Listener, implant and profile configuration |
-| Database | `haven.db` | SQLite records for framework data |
+| Application core | `core/` | Main server-side application logic |
+| Web interface | `web/` | Dashboard templates and frontend assets |
+| Network components | `listeners/` | Protocol-related listener source modules |
+| Beacon management | `beacon/` | Beacon state and task-management components |
+| Native components | `implant/` | Platform-specific native source and build assets |
+| Extension system | `modules/` | Modular security functionality |
+| Script engine | `aggressor/` | Custom scripting-related components |
+| Profile handling | `malleable/` | Profile parsing and transformation components |
+| Cryptography | `crypto/` | Cryptographic utility source |
+| Configuration | `config/` | Application and environment configuration |
+| Reporting | `reports/` | Report-generation components |
+| Tests | `tests/`, `test_api.py` | Test and validation source |
+| Supporting scripts | `scripts/`, `*.sh` | Project support and build-related scripts |
 
-The table documents the submitted source layout. It is not a statement that every module was tested or is production-ready.
-
-<br>
+This inventory describes the repository layout, not a guarantee that every component is complete, safe, or production-ready.
 
 ## Technology Stack
 
-- **Python** — primary backend language.
-- **JavaScript** — dashboard interaction.
-- **HTML5 / CSS3** — web interface.
-- **SQLite** — local database.
-- **JSON / YAML** — configuration and data representation.
-- **Bash** — Linux helper and build scripts.
-- **aiohttp / Jinja2** — web application libraries referenced by the source requirements.
-- **pytest** — test framework referenced by the project.
+Languages and formats identified in the source tree:
 
-See [`docs/PROJECT_DOCUMENTATION.md`](./docs/PROJECT_DOCUMENTATION.md) for the fuller inventory.
+- **Python**: Main application, server-side modules, utilities, and tests.
+- **C**: Native, platform-specific source components.
+- **JavaScript**: Web interface behavior.
+- **HTML**: Dashboard and template structure.
+- **CSS**: Web interface styling.
+- **Bash / Shell**: Linux helper and build scripts.
+- **PowerShell**: Windows-oriented scripting source.
+- **Aggressor Script**: Files with `.aggressor` and `.cna` extensions.
+- **JSON / YAML**: Configuration and structured data.
+- **SQLite**: Local database storage.
 
-<br>
+Supporting libraries referenced by the project include `aiohttp`, `Jinja2`, `cryptography`, `PyYAML`, `psutil`, and `pytest`. Their presence in dependency declarations does not imply that every feature has been verified.
 
-## Quick Start: Review This Documentation Repository
+## Repository Structure
 
-```bash
-git clone https://github.com/<YOUR-USERNAME>/<YOUR-REPOSITORY>.git
-cd <YOUR-REPOSITORY>
-
-# Read the manual and project report
-less USER_MANUAL.md
-less docs/PROJECT_DOCUMENTATION.md
-
-# Review repository contents
-find . -maxdepth 3 -type f -print | sort
-
-# Check Git status
-git status
+```text
+haven-ultimate/
+├── aggressor/
+├── beacon/
+├── config/
+├── core/
+├── crypto/
+├── evasion/
+├── implant/
+├── listeners/
+├── malleable/
+├── modules/
+├── payloads/
+├── reports/
+├── scripts/
+├── tests/
+├── web/
+├── requirements.txt
+├── setup.py
+└── README.md
 ```
 
-Replace the placeholders with the actual GitHub username and repository name after creating the repository.
+Some directories contain sensitive or dual-use source and compiled artifacts. Review repository contents carefully before sharing or redistributing them.
 
-<br>
+## Verification and Project Status
 
-## Safe Source-Review Commands
+Do not interpret the presence of source files, build scripts, or dependencies as proof of working functionality. Record test results with the exact environment, versions, and scope used.
 
-Run these only in a local copy of the original source archive, inside an isolated lab or review VM. They inspect files and metadata; they do not start the framework.
+A responsible review should distinguish between:
 
-```bash
-# List files in the supplied archive
-unzip -l haven-ultimate.zip | less
+- source files present in the repository;
+- components that pass static checks;
+- tests that have actually been executed;
+- features that have been validated in an isolated lab;
+- features that remain unverified.
 
-# Inspect the extracted directory structure
-find haven-ultimate -maxdepth 2 -type f -print | sort
+No claim of complete functionality or production readiness is made by this README.
 
-# Check Python syntax without launching the application
-python -m compileall -q haven-ultimate/core haven-ultimate/web haven-ultimate/reports
-echo "Compile exit code: $?"
+## Safety and Disclosure
 
-# Check SQLite database integrity, if sqlite3 is installed
-sqlite3 haven-ultimate/haven.db "PRAGMA integrity_check;"
-```
-
-A successful syntax or database-integrity check does **not** prove that the application is safe, secure, or fully functional.
-
-<br>
-
-## Verification Status
-
-The following checks were observed during the project preparation recorded during personal project preparation:
-
-| Check | Recorded result |
-|---|---|
-| Python source compilation for selected directories | Passed (`exit code 0`) |
-| Selected dependency imports | Passed |
-| `python -m pip check` | No broken requirements reported |
-| SQLite integrity check | `ok` |
-| Full end-to-end functionality | Not established |
-| Full original dependency installation | Not established |
-| HTTPS certificate/key validation | Failed: supplied certificate and key files were empty |
-
-<br>
-
-## Scope and Responsible Use
-
-HAVEN ULTIMATE's original source describes capabilities that can affect remote systems. Use of such capabilities requires explicit authorization and a controlled environment. This documentation edition does not provide operational instructions for activating implants, listeners, payloads, remote tasking, credential collection, persistence, lateral movement, or evasion.
-
-The public package intentionally excludes operational code and binaries. Keep any separately retained source private and access-controlled, and do not publish secrets, private keys, live credentials, databases containing sensitive records, generated payloads, or compiled implants.
-
-
-
-## Contributing
-
-Documentation corrections are welcome:
-
-1. Keep statements tied to verified source files or recorded test results.
-2. Distinguish implemented source code from advertised or unverified features.
-3. Do not add secrets, private keys, credentials, payload binaries, or operational implant code.
-4. Describe security issues responsibly and avoid publishing exploit instructions.
-
-<br>
+- Use only systems you own or are explicitly authorized to assess.
+- Keep research environments isolated from personal, university, and production networks.
+- Never commit real credentials, API tokens, private keys, certificates, personal data, or sensitive database contents.
+- Do not publish compiled artifacts or modules that could enable unauthorized access.
+- Report vulnerabilities privately and responsibly.
+- Review all third-party dependencies and their licenses before redistribution.
 
 ## License
 
-No license file was present in the supplied archive. **No open-source license is granted by this documentation package.** Add a license only after the project owners have confirmed they have the right to license all included material.
+Choose and add a license only after confirming that you own or have permission to license **all** code and other material in this repository, including third-party components. A license for your original work does not override the licenses of dependencies or externally sourced files.
 
-<br>
+---
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:0f2e1d,100:00ff9c&height=95&section=footer" alt="Footer banner" />
-  <br>
-  Personal project
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1220,45:123b45,100:0f766e&height=95&section=footer" alt="Footer banner" />
+  <sub>HAVEN ULTIMATE · Personal Cybersecurity Research Project</sub>
 </div>
