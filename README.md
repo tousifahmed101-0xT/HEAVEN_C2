@@ -22,8 +22,6 @@
 
   <img src="https://img.shields.io/badge/Language-JavaScript-1D4ED8?logo=javascript&logoColor=white" alt="JavaScript" />
 
- 
-
   <img src="https://img.shields.io/badge/Scripting-Bash-172554?logo=gnubash&logoColor=white" alt="Bash" />
 
 </div>
@@ -78,52 +76,137 @@ The table documents the submitted source layout. It is not a statement that ever
 - **aiohttp / Jinja2** — web application libraries referenced by the source requirements.
 - **pytest** — test framework referenced by the project.
 
-See [`docs/PROJECT_DOCUMENTATION.md`](./docs/PROJECT_DOCUMENTATION.md) for the fuller inventory.
 
 <br>
 
-## Quick Start: Review the Repository
+## Requirements
+
+### System requirements for documentation and static source review
+
+| Requirement | Purpose |
+|---|---|
+| Kali Linux / Debian-based Linux | Review environment |
+| Git | Clone the repository |
+| Python 3.10+ | Matches the version declared in `setup.py`; used here for syntax checks only |
+| `python3-venv` and `python3-pip` | Create an isolated Python review environment |
+| `unzip` | Inspect a downloaded source archive |
+| `sqlite3` | Run a read-only database integrity check |
+| 2 GB RAM or more | Practical baseline for browsing and inspecting the source tree |
+| Internet connection | Clone the repository and retrieve OS package metadata |
+
+These are review-environment requirements, not a complete runtime installation specification.
+
+### Python dependency inventory
+
+The supplied `requirements.txt` declares the following packages. This is an inventory of the manifest, not a recommendation to install or execute the framework.
+
+| Category | Packages declared in `requirements.txt` |
+|---|---|
+| Core / web | `aiohttp`, `aiohttp-jinja2`, `aiohttp-session`, `aiofiles`, `uvloop`, `pyyaml` |
+| Cryptography | `cryptography`, `pycryptodome` |
+| Network | `dnslib`, `impacket`, `smbclient`, `scapy`, `netifaces` |
+| Parsing / processing | `beautifulsoup4`, `lxml`, `jansson`, `python-magic` |
+| Reporting | `jinja2`, `pdfkit`, `python-docx`, `reportlab`, `weasyprint`, `markdown` |
+| System / utilities | `psutil`, `requests`, `tqdm`, `colorama`, `python-dotenv` |
+| Testing | `pytest`, `pytest-asyncio`, `pytest-cov` |
+| Linux-specific | `cpuinfo`, `pyinotify` |
+| Windows-specific | `pywin32`, `wmi`, `pywintypes`, `winreg` |
+| macOS-specific | `pyobjc-framework-Cocoa`, `pyobjc-framework-Quartz` |
+| Development | `black`, `flake8`, `mypy`, `isort` |
+
+**Manifest notes:** The supplied file repeats `cryptography`, `aiohttp-jinja2`, and `aiohttp-session`. It also lists `jansson` among Python packages, while the native build scripts refer to the system `jansson` development library. The separate `install.sh` uses pinned versions that do not consistently match `requirements.txt` and attempts to install Windows- and macOS-specific packages in a general Linux installation script. Therefore, the supplied dependency files should be reviewed and reconciled before any runtime setup is considered.
+
+### Prepare a safe review environment
+
+The following commands install only general review utilities. They do not install the project's Python dependencies, build native components, or start the framework.
+
+```bash
+sudo apt update
+
+sudo apt install -y \
+  git \
+  unzip \
+  python3 \
+  python3-venv \
+  python3-pip \
+  sqlite3
+```
+
+### Option A: Clone the GitHub repository
 
 ```bash
 git clone https://github.com/tousifahmed101-0xT/HEAVEN_C2.git
 
 cd HEAVEN_C2
 
-# Read the manual and project report
-less USER_MANUAL.md
-
-less docs/PROJECT_DOCUMENTATION.md
-
-# Review repository contents
-find . -maxdepth 3 -type f -print | sort
-
-# Check Git status
-git status
+# Confirm the current directory and repository contents
+pwd
+find . -maxdepth 2 -type f -print | sort
 ```
+
+### Option B: Review the supplied ZIP archive
+
+Run these commands from the directory containing `haven-ultimate.zip`:
+
+```bash
+unzip -l haven-ultimate.zip | less
+
+unzip -q haven-ultimate.zip
+
+cd haven-ultimate
+
+# Confirm the extracted project structure
+pwd
+find . -maxdepth 2 -type f -print | sort
+```
+
+### Create an isolated Python environment for static checks
+
+```bash
+python3 -m venv .review-venv
+
+source .review-venv/bin/activate
+
+python --version
+
+python -m pip --version
+```
+
+No project packages are installed by these commands. The environment is only a clean place to run Python's built-in source compilation checks and inspect package metadata.
 
 <br>
 
 ## Safe Source-Review Commands
 
-Run static inspection only in an isolated review environment. These commands inspect files and metadata; they do not start the framework.
+Run these from the project root (`HEAVEN_C2/` after cloning, or `haven-ultimate/` after extracting the supplied archive). They inspect source and metadata only; they do not start the framework.
 
 ```bash
-# List files in the supplied archive
-unzip -l haven-ultimate.zip | less
+# Confirm the project root
+pwd
+ls -la
 
-# Inspect the extracted directory structure
-find haven-ultimate -maxdepth 2 -type f -print | sort
+# Review the declared dependency manifest without installing it
+sed -n '1,240p' requirements.txt
 
 # Check Python syntax without launching the application
-python -m compileall -q haven-ultimate/core haven-ultimate/web haven-ultimate/reports
-
+python -m compileall -q core web reports
 echo "Compile exit code: $?"
 
-# Check SQLite database integrity, if sqlite3 is installed
-sqlite3 haven-ultimate/haven.db "PRAGMA integrity_check;"
+# Check whether the current review environment has broken installed packages
+python -m pip check
+
+# Check SQLite database integrity, if the database file exists
+if [ -f haven.db ]; then
+  sqlite3 haven.db "PRAGMA integrity_check;"
+else
+  echo "haven.db not present in this checkout"
+fi
+
+# Review repository status
+git status --short 2>/dev/null || true
 ```
 
-A successful syntax or database-integrity check does **not** prove that the application is safe, secure, or fully functional.
+A successful syntax or database-integrity check does **not** prove that the application is safe, secure, or fully functional. `pip check` only checks packages already installed in the active environment; it does not install or validate the project's full runtime dependency set.
 
 <br>
 
