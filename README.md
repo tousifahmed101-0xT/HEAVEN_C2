@@ -1,13 +1,31 @@
 <div align="center">
+
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1020,50:172554,100:38bdf8&height=150&section=header&text=HAVEN%20ULTIMATE&fontSize=38&fontColor=e0f2fe&fontAlignY=55" alt="HAVEN ULTIMATE banner" />
+
   <br>
+
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=17&duration=2600&pause=800&color=38BDF8&center=true&vCenter=true&width=720&lines=Cybersecurity+Research+Project;Modular+Security+Framework+Architecture;Documentation+%7C+Lab+Review+%7C+Verification" alt="Typing SVG" />
+
   <br><br>
+
   <img src="https://img.shields.io/badge/Python-3.10%2B-2563EB?logo=python&logoColor=white" alt="Python" />
+
   <img src="https://img.shields.io/badge/Platform-Kali%20Linux-334155?logo=kalilinux&logoColor=white" alt="Platform: Kali Linux" />
+
   <img src="https://img.shields.io/badge/Database-SQLite-0F4C81?logo=sqlite&logoColor=white" alt="Database: SQLite" />
+
   <img src="https://img.shields.io/badge/Project-Cybersecurity-1D4ED8" alt="Project: Cybersecurity" />
+
   <img src="https://img.shields.io/badge/License-MIT-0EA5E9" alt="MIT License" />
+
+  <img src="https://img.shields.io/badge/Language-C-334155?logo=c&logoColor=white" alt="C" />
+
+  <img src="https://img.shields.io/badge/Language-JavaScript-1D4ED8?logo=javascript&logoColor=white" alt="JavaScript" />
+
+ 
+
+  <img src="https://img.shields.io/badge/Scripting-Bash-172554?logo=gnubash&logoColor=white" alt="Bash" />
+
 </div>
 
 <br>
@@ -60,6 +78,7 @@ The table documents the submitted source layout. It is not a statement that ever
 - **aiohttp / Jinja2** — web application libraries referenced by the source requirements.
 - **pytest** — test framework referenced by the project.
 
+See [`docs/PROJECT_DOCUMENTATION.md`](./docs/PROJECT_DOCUMENTATION.md) for the fuller inventory.
 
 <br>
 
@@ -67,10 +86,12 @@ The table documents the submitted source layout. It is not a statement that ever
 
 ```bash
 git clone https://github.com/tousifahmed101-0xT/HEAVEN_C2.git
+
 cd HEAVEN_C2
 
 # Read the manual and project report
 less USER_MANUAL.md
+
 less docs/PROJECT_DOCUMENTATION.md
 
 # Review repository contents
@@ -95,6 +116,7 @@ find haven-ultimate -maxdepth 2 -type f -print | sort
 
 # Check Python syntax without launching the application
 python -m compileall -q haven-ultimate/core haven-ultimate/web haven-ultimate/reports
+
 echo "Compile exit code: $?"
 
 # Check SQLite database integrity, if sqlite3 is installed
@@ -149,7 +171,11 @@ The MIT License applies only to material the project owner has the right to lice
 <br>
 
 <div align="center">
+
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1020,50:172554,100:38bdf8&height=95&section=footer" alt="Footer banner" />
+
   <br>
+
   Personal project
+
 </div>
