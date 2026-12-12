@@ -140,22 +140,7 @@ HAVEN ULTIMATE's original source describes capabilities that can affect remote s
 
 The public package intentionally excludes operational code and binaries. Keep any separately retained source private and access-controlled, and do not publish secrets, private keys, live credentials, databases containing sensitive records, generated payloads, or compiled implants.
 
-<br>
 
-## Repository Layout
-
-```text
-HAVEN-ULTIMATE-GitHub-Docs/
-├── README.md
-├── USER_MANUAL.md
-├── SECURITY.md
-└── docs/
-    ├── ARCHITECTURE.md
-    ├── PROJECT_DOCUMENTATION.md
-    └── SOURCE_INVENTORY.md
-```
-
-<br>
 
 ## Contributing
 
