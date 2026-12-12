@@ -1,0 +1,55 @@
+{
+    "default_settings": {
+        "sleep": 60,
+        "jitter": 30,
+        "encryption": "aes",
+        "xor_key": 170,
+        "base64_url_safe": false,
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "heartbeat_timeout": 300,
+        "max_retries": 3
+    },
+    "build_options": {
+        "windows": {
+            "compiler": "x86_64-w64-mingw32-gcc",
+            "flags": ["-O2", "-s", "-static", "-mwindows"],
+            "libraries": ["wininet", "ws2_32", "advapi32", "crypt32", "shlwapi", "wtsapi32", "userenv"]
+        },
+        "linux": {
+            "compiler": "gcc",
+            "flags": ["-O2", "-s"],
+            "libraries": ["curl", "ssl", "crypto", "jansson", "pthread", "dl"]
+        },
+        "macos": {
+            "compiler": "clang",
+            "flags": ["-O2", "-s"],
+            "libraries": ["curl", "ssl", "crypto", "jansson", "pthread", "dl"],
+            "frameworks": ["CoreFoundation", "ApplicationServices"]
+        }
+    },
+    "persistence": {
+        "enabled": true,
+        "methods": ["registry", "schtasks", "services", "startup", "wmi"],
+        "registry_key": "MicrosoftUpdate",
+        "service_name": "HAVENService",
+        "task_name": "HAVENTask"
+    },
+    "evasion": {
+        "enable_amsi_bypass": true,
+        "enable_etw_bypass": true,
+        "enable_sandbox_detection": true,
+        "enable_vm_detection": true,
+        "enable_debugger_detection": true,
+        "unhook_ntdll": true,
+        "use_syscalls": true
+    },
+    "post_exploitation": {
+        "credential_harvesting": true,
+        "keylogger": true,
+        "screenshot": true,
+        "file_operations": true,
+        "process_management": true,
+        "service_management": true,
+        "registry_management": true
+    }
+}

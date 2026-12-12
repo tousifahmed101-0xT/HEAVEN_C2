@@ -1,0 +1,72 @@
+{
+    "listeners": [
+        {
+            "name": "http_default",
+            "protocol": "http",
+            "host": "0.0.0.0",
+            "port": 80,
+            "uri": "/beacon/",
+            "active": true,
+            "profile": "default",
+            "ssl": false
+        },
+        {
+            "name": "https_default",
+            "protocol": "https",
+            "host": "0.0.0.0",
+            "port": 443,
+            "uri": "/beacon/",
+            "active": false,
+            "profile": "default",
+            "ssl": true,
+            "cert_file": "config/certificates/server.crt",
+            "key_file": "config/certificates/server.key"
+        },
+        {
+            "name": "dns_default",
+            "protocol": "dns",
+            "host": "0.0.0.0",
+            "port": 53,
+            "domain": "haven.local",
+            "active": false,
+            "profile": "default"
+        },
+        {
+            "name": "smb_default",
+            "protocol": "smb",
+            "host": "0.0.0.0",
+            "port": 445,
+            "pipe_name": "haven",
+            "active": false,
+            "profile": "default"
+        },
+        {
+            "name": "tcp_default",
+            "protocol": "tcp",
+            "host": "0.0.0.0",
+            "port": 4444,
+            "active": false,
+            "profile": "default"
+        },
+        {
+            "name": "http_amazon",
+            "protocol": "http",
+            "host": "0.0.0.0",
+            "port": 8080,
+            "uri": "/s3/",
+            "active": false,
+            "profile": "amazon",
+            "ssl": false
+        },
+        {
+            "name": "http_google",
+            "protocol": "http",
+            "host": "0.0.0.0",
+            "port": 8081,
+            "uri": "/analytics/",
+            "active": false,
+            "profile": "google",
+            "ssl": false
+        }
+    ]
+}

@@ -1,0 +1,159 @@
+# ================================================================
+# HAVEN ULTIMATE — Custom Aggressor Script
+# Template for custom Aggressor scripts
+# ================================================================
+
+# ─── Script Information ─────────────────────────────────────────
+
+# Name: Custom Aggressor Script
+# Version: 1.0
+# Author: HAVEN C2 Framework
+# Description: Template for custom Aggressor scripts
+
+# ─── Global Variables ────────────────────────────────────────────
+
+$custom_var1 = "";
+$custom_var2 = [];
+$custom_var3 = 0;
+
+# ─── Event Handlers ─────────────────────────────────────────────
+
+# Startup event - runs when script loads
+on startup {
+    console("[*] Custom Aggressor Script loaded");
+    console("[*] Ready for commands");
+    $custom_var3 = time();
+}
+
+# Beacon online event
+on beacon_online {
+    console("[*] Custom: Beacon online - " + $1);
+    # $1 is the implant ID
+}
+
+# Beacon heartbeat event
+on beacon_heartbeat {
+    console("[*] Custom: Heartbeat from " + $1);
+    # $1 is the implant ID
+}
+
+# Task completed event
+on task_completed {
+    console("[*] Custom: Task " + $1 + " completed");
+    # $1 is the task ID
+}
+
+# Shutdown event
+on shutdown {
+    console("[*] Custom Aggressor Script unloading...");
+}
+
+# ─── Custom Functions ──────────────────────────────────────────
+
+# Example function 1
+function custom_function1($param1, $param2) {
+    console("[*] Custom function 1 called with: " + $param1 + ", " + $param2);
+    return $param1 + $param2;
+}
+
+# Example function 2
+function custom_function2($implant_id, $command) {
+    console("[*] Executing custom command on " + $implant_id + ": " + $command);
+    beacon($implant_id, $command);
+}
+
+# Example function 3 - with loop
+function custom_function3($implant_id, $count) {
+    console("[*] Executing " + $count + " commands on " + $implant_id);
+    for ($i = 0; $i < $count; $i = $i + 1) {
+        console("[*] Iteration " + $i);
+        beacon($implant_id, "echo Iteration " + $i);
+        sleep(1);
+    }
+}
+
+# Example function 4 - with condition
+function custom_function4($implant_id) {
+    console("[*] Checking custom condition on " + $implant_id);
+    $result = beacon_join($implant_id, "whoami");
+    if ($result contains "admin") {
+        console("[+] User is admin!");
+        custom_function2($implant_id, "ipconfig");
+    } else {
+        console("[-] User is not admin");
+    }
+}
+
+# Example function 5 - timer
+function custom_function5() {
+    console("[*] Timer triggered!");
+    $custom_var3 = time();
+    console("[*] Current time: " + $custom_var3);
+}
+
+# ─── Console Commands ──────────────────────────────────────────
+
+# Register a console command
+function custom_cmd1($args) {
+    console("[*] Custom command 1 executed with: " + $args);
+    console("  Arguments: " + $args);
+    console("  This is a custom Aggressor command");
+}
+
+function custom_cmd2($implant_id, $command) {
+    console("[*] Custom command 2: executing on " + $implant_id);
+    custom_function2($implant_id, $command);
+}
+
+function custom_cmd3() {
+    console("[*] Custom command 3");
+    console("  Variable 1: " + $custom_var1);
+    console("  Variable 2: " + $custom_var2);
+    console("  Variable 3: " + $custom_var3);
+}
+
+function custom_cmd4($value) {
+    console("[*] Setting variable 1 to: " + $value);
+    $custom_var1 = $value;
+}
+
+# ─── Timer Example ─────────────────────────────────────────────
+
+# Create a timer that runs every 60 seconds
+# timer custom_timer 60 {
+#     custom_function5();
+# }
+
+# ─── Helper Functions ──────────────────────────────────────────
+
+# Helper to get current timestamp
+function get_timestamp() {
+    return time();
+}
+
+# Helper to format output
+function format_output($data) {
+    console("[*] Formatted: " + $data);
+    return ">>> " + $data;
+}
+
+# Helper to check if variable is set
+function is_set($var) {
+    if ($var == null or $var == "") {
+        return false;
+    }
+    return true;
+}
+
+# ─── Console Registration ──────────────────────────────────────
+
+console("[*] Custom Aggressor Script loaded successfully");
+console("[*] Available custom commands:");
+console("  custom_cmd1 <args>       - Execute custom command 1");
+console("  custom_cmd2 <implant> <cmd> - Execute custom command 2");
+console("  custom_cmd3              - Show variables");
+console("  custom_cmd4 <value>      - Set variable 1");
+console("  custom_function1 <p1> <p2> - Call custom function 1");
+console("  custom_function2 <implant> <cmd> - Call custom function 2");
+console("  custom_function3 <implant> <count> - Call custom function 3");
+console("  custom_function4 <implant> - Call custom function 4");
